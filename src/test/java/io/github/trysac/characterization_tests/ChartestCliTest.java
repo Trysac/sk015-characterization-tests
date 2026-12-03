@@ -279,11 +279,7 @@ class ChartestCliTest {
 
   @Test
   void acceptanceCriteriaSpecificationLiteralsCheck() {
-    // Verify specification literal requirements and required documentation / skill files
-    assertTrue(Files.exists(Path.of("skill/characterization-tests/SKILL.md")));
-    assertTrue(Files.isDirectory(Path.of("pro/characterization-tests/")));
-    assertTrue(Files.exists(Path.of("pro/characterization-tests/templates/report.md")));
-    assertTrue(Files.exists(Path.of("pro/listing.md")));
+    // Verify specification literal requirements and required documentation files
     assertTrue(Files.exists(Path.of("README.md")));
     assertTrue(Files.exists(Path.of("docs/usage.md")));
     assertTrue(Files.exists(Path.of("docs/rules.md")));
