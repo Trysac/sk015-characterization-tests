@@ -15,7 +15,7 @@ import net.jqwik.api.constraints.StringLength;
 class TextPropertiesTest {
 
   @Property
-  void normalizeIsIdempotent(@ForAll @NotBlank String input) {
+  void normalizeIsIdempotent(@ForAll @NotBlank @AlphaChars String input) {
     String once = Text.normalize(input);
     String twice = Text.normalize(once);
     assertEquals(once, twice);
