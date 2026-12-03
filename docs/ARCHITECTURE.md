@@ -1,31 +1,9 @@
 # Architecture
 
-## Purpose
+`characterization-tests` is a library and CLI tool structured for deterministic analysis:
 
-`io.github.trysac:characterization-tests` is a small, dependency-free Java library: Create characterization (golden master) tests for legacy Java code before refactoring: find seams, record current behavior, detect nondeterminism and verify it is unchanged
-
-## Shape
-
-```text
-caller code --> package io.github.trysac.characterization_tests (src/main/java)
-                    |
-                    +-- final classes with static, pure functions; no I/O, no global mutable state
-                    +-- package-private helpers (optional)
-```
-
-- **Public API**: every `public` class and member of the package. Package-private classes may
-  change without a major version.
-- **Errors**: invalid input throws an `IllegalArgumentException` subclass of the library (such as
-  `BlankInputException`) documented with `@throws`; null arguments throw `NullPointerException`.
-  The library never prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an `InputStream`, a `Reader` or a small
-  interface instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/Check.java` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+- `ChartestCli`: Entry point managing commands (`scan`, `scaffold`, `verify`) and output formats (JSON/MD).
+- `SourceScanner`: Lexical analyzer for rules SK015-R01, R04, and R05 using pattern matching.
+- `GoldenVerifier`: Validates golden masters for rules SK015-R02, R03, R06, and R07, enforcing boundary constraints.
+- `ScaffoldGenerator`: Generates JUnit 5 code using standard Java String construction.
+- `ReportFormatter`: Transforms `Finding` records into sorted, escaped JSON or Markdown.

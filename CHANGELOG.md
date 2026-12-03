@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added the `characterization-tests` CLI (`scan`, `scaffold`, `verify`), rules `SK015-R01` through `SK015-R07`, and the Lite/Pro skill packages.
 - Initial project structure from the factory utility template.

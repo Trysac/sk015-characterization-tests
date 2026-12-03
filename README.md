@@ -1,49 +1,46 @@
 # characterization-tests
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk015-characterization-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk015-characterization-tests/actions/workflows/ci.yml)
-
-Create characterization (golden master) tests for legacy Java code before refactoring: find seams, record current behavior, detect nondeterminism and verify it is unchanged
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Create characterization (golden master) tests for legacy Java code before refactoring: find seams, record current behavior, detect nondeterminism and verify it is unchanged. Use before refactoring untested code.
 
 ## Install
 
-Maven coordinates `io.github.trysac:characterization-tests`. Until it is published to Maven Central, build
-it from a release tag with `mvn install`, then declare:
+Build and verify the library and CLI with Maven (Java 21+):
 
-```xml
-<dependency>
-  <groupId>io.github.trysac</groupId>
-  <artifactId>characterization-tests</artifactId>
-  <version>0.1.0</version>
-</dependency>
+```sh
+mvn test-compile
 ```
-
-Requires Java 21 or newer. No dependencies outside the standard library.
 
 ## Usage
 
-```java
-import io.github.trysac.characterization_tests.Text;
+Scan Java source code for uncharacterized methods, scaffold a test harness, or verify golden files:
 
-// normalize trims surrounding whitespace and lower-cases the text.
-String name = Text.normalize("  Hello World "); // "hello world"
-
-// Blank input is rejected explicitly instead of returning an empty string.
-Text.normalize("   "); // throws BlankInputException ("input is blank")
+```sh
+java -cp target/classes io.github.trysac.characterization_tests.ChartestCli \
+  verify src/test/resources/golden --format json
 ```
 
-## Documentation
+## Why not traditional unit testing?
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+While traditional unit testing is preferred for greenfield code, legacy code often lacks clear boundaries. This utility focuses on golden master characterization to lock in existing behavior safely, differing from incremental affected-test selection tools like `u085`.
 
-## License
+## Public API
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+- `SourceScanner`: Performs bounded, single-pass lexical analysis.
+- `GoldenVerifier`: Inspects golden files for nondeterminism (rules SK015-R02, R03, R06, R07).
+- `ScaffoldGenerator`: Generates JUnit 5 test classes.
+- `ReportFormatter`: Outputs deterministic JSON or Markdown.
+
+### Limits
+
+- File size: 1 MiB max per scanned file.
+- Directory depth: 32 max.
+
+## Exit codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success or no findings. |
+| `1` | Error findings detected. |
+| `2` | Usage error or unreadable input. |
+
+See [docs/SECURITY.md](docs/SECURITY.md) for security considerations.
