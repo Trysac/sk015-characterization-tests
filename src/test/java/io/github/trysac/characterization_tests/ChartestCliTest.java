@@ -103,8 +103,13 @@ class ChartestCliTest {
     Path src = tempDir.resolve("CleanClockService.java");
     Files.writeString(
         src,
-        "package sample;\nimport java.time.Clock;\nclass CleanClockService {\n"
-            + "  long currentMillis(Clock clock) { return clock.millis(); }\n}\n",
+        """
+        package sample;
+        import java.time.Clock;
+        class CleanClockService {
+          long currentMillis(Clock clock) { return clock.millis(); }
+        }
+        """,
         StandardCharsets.UTF_8);
     List<Finding> findings = SourceScanner.scan(src);
     assertTrue(findings.isEmpty());
@@ -269,9 +274,14 @@ class ChartestCliTest {
     Path src = tempDir.resolve("Commented.java");
     Files.writeString(
         src,
-        "package sample;\n/* Instant.now(); new Date(); */\n"
-            + "class Commented {\n  // Instant.now(); DriverManager.getConnection(\"x\");\n"
-            + "  private String literal() { return \"not a comment /* still string */\"; }\n}\n",
+        """
+        package sample;
+        /* Instant.now(); new Date(); */
+        class Commented {
+          // Instant.now(); DriverManager.getConnection("x");
+          private String literal() { return "not a comment /* still string */"; }
+        }
+        """,
         StandardCharsets.UTF_8);
     List<Finding> findings = SourceScanner.scan(src);
     assertTrue(findings.isEmpty());
