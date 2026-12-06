@@ -1,6 +1,8 @@
 ---
 name: characterization-tests
 description: "Create characterization (golden master) tests for legacy Java code before refactoring: find seams, record current behavior, detect nondeterminism and verify it is unchanged. Use before refactoring untested code."
+metadata:
+  version: "1.0.0"
 ---
 
 # Characterization Tests (Lite)
@@ -13,6 +15,14 @@ Create a reproducible golden master safety net before touching legacy Java class
 - "Add tests before changing behavior."
 - "Golden master" or "approval tests".
 - "I don't know what this method does."
+
+## When NOT to use
+
+- Code that already has meaningful tests: strengthen those instead, with property-mutation-testing or ai-test-reviewer.
+- Languages other than Java: the seams and the verification script target Java code.
+- Specifying the behaviour the code should have: characterization tests freeze what it does today, bugs included.
+- Planning the refactor or migration itself: use strangler-refactor-plan once the behaviour is pinned.
+- Go projects: use go-test-craft, and record golden files with its table-driven patterns.
 
 ## Agent workflow
 
